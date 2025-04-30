@@ -83,7 +83,7 @@ production:
     <<: *default
     host: edwinhorneij-db
     database: edwinhorneij_production
-    username: edwinhorneij
+    username: root
     password: <%= ENV["POSTGRES_PASSWORD"] %>
   cache:
     <<: *primary_production
