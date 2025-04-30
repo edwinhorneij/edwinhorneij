@@ -83,7 +83,7 @@ production:
     <<: *default
     database: edwinhorneij_production
     username: edwinhorneij
-    password: <%= ENV["EDWINHORNEIJ_DATABASE_PASSWORD"] %>
+    password: <%= ENV["POSTGRES_PASSWORD"] %>
   cache:
     <<: *primary_production
     database: edwinhorneij_production_cache

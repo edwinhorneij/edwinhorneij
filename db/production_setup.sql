@@ -1,0 +1,4 @@
+CREATE DATABASE edwinhorneij_production;
+CREATE DATABASE edwinhorneij_production_cache;
+CREATE DATABASE edwinhorneij_production_queue;
+CREATE DATABASE edwinhorneij_production_cable;
