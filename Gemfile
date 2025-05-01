@@ -1,6 +1,6 @@
 source "https://rubygems.org"
 
-gem "dotenv", require: "dotenv/load", groups: [:development, :test]
+gem "dotenv", require: "dotenv/load", groups: [ :development, :test ]
 
 # Bundle edge Rails instead: gem "rails", github: "rails/rails", branch: "main"
 gem "rails", "~> 8.0.2"

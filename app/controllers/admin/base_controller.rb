@@ -1,6 +1,5 @@
 module Admin
   class BaseController < ApplicationController
-
     # layout 'admin/application'
 
     before_action :authenticate_user!, :validate_admin_user
@@ -12,6 +11,5 @@ module Admin
         redirect_to root_path
       end
     end
-
   end
 end
