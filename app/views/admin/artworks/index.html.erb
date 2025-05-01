@@ -8,7 +8,7 @@
   <% @artworks.each do |artwork| %>
     <%= render artwork %>
     <p>
-      <%= link_to "Show this artwork", artwork %>
+      <%= link_to "Edit this artwork", edit_admin_artwork_path(artwork) %>
     </p>
   <% end %>
 </div>
