@@ -23,6 +23,22 @@
   </head>
 
   <body>
+  <header>
+  <nav>
+    <ul>
+      <li><a href="/">Edwin Horneij</a></li>
+      <li><a href="#">About</a></li>
+      <li><a href="#">Contact</a></li>
+    </ul>
+  </nav>
+  </header>
+
+  <main>
     <%= yield %>
+  </main>
+
+  <footer>
+    <p>&copy; <%= Time.now.year %> Edwin Horneij</p>
+  </footer>
   </body>
 </html>
