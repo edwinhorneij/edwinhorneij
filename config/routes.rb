@@ -20,7 +20,6 @@ Rails.application.routes.draw do
   # resources :contacts, only: [:new, :create]
 
   namespace :admin do
-
     # concern :deactivatable do
     #   patch :deactivate, on: :member
     #   patch :reactivate, on: :member
@@ -28,8 +27,8 @@ Rails.application.routes.draw do
 
     root "artworks#index"
 
-    resources :artworks, except: :show do #, concerns: :deactivatable do
-      resources :artwork_images, except: :show, shallow: true #, concerns: :deactivatable
+    resources :artworks, except: :show do # , concerns: :deactivatable do
+      resources :artwork_images, except: :show, shallow: true # , concerns: :deactivatable
     end
 
     # resources :articles, except: [:show], concerns: :deactivatable
@@ -37,6 +36,5 @@ Rails.application.routes.draw do
     # resources :users, concerns: :deactivatable
     #
     # resources :contacts, only: %i[ index show ]
-
   end
 end
