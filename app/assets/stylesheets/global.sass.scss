@@ -76,14 +76,52 @@ a:hover {
   color: gray;
 }
 
-//input[type="submit"], button {
-//  background: green;
-//  color: white;
-//  border: none;
-//  padding: .5rem 1rem;
-//  border-radius: 3px;
-//}
-//
-//input[type="submit"]:hover, button:hover {
-//  background: gray;
-//}
+input[type="submit"], button {
+  border: none;
+  padding: .5rem 1rem;
+  border-radius: 6px;
+  margin-right: .5rem;
+}
+
+input[type="submit"]:hover, button:hover {
+  cursor: pointer;
+}
+
+.button-standard {
+  background: green;
+  color: white;
+}
+
+.button-standard:hover {
+  background: gray;
+}
+
+.button-cancel {
+  background: #ccc;
+  color: black;
+}
+
+.button-cancel:hover {
+  background: gray;
+}
+
+div.field {
+  width: 40%;
+  margin-bottom: 1rem;
+
+  label {
+    display: block;
+    margin-bottom: .25rem;
+    font-size:.85rem;
+  }
+
+  input[type="text"], input[type="email"], input[type="password"], input[type="number"], textarea {
+    border: 1px solid #ccc;
+    padding: .5rem;
+    width: 100%;
+  }
+
+  textarea {
+    height: 10rem;
+  }
+}

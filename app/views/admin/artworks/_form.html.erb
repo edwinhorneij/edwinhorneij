@@ -11,23 +11,23 @@
     </div>
   <% end %>
 
-  <div>
-    <%= form.label :title, style: "display: block" %>
+  <%= tag.div class: "field" do %>
+    <%= form.label :title %>
     <%= form.text_field :title %>
-  </div>
+  <% end %>
 
-  <div>
-    <%= form.label :creation_date, style: "display: block" %>
+  <%= tag.div class: "field" do %>
+    <%= form.label :creation_date %>
     <%= form.text_field :creation_date %>
-  </div>
+  <% end %>
 
-  <div>
-    <%= form.label :notes, style: "display: block" %>
+  <%= tag.div class: "field" do %>
+    <%= form.label :notes %>
     <%= form.textarea :notes %>
-  </div>
+  <% end %>
 
-  <div>
-    <%= form.submit %>
-    <%= button_tag "Cancel", type: :button, onclick: "window.history.back()" %>
-  </div>
+  <%= tag.div class: "field" do %>
+    <%= form.submit "Submit", { class: "button-standard" } %>
+    <%= button_tag "Cancel", type: :button, class: "button-cancel", onclick: "window.history.back()" %>
+  <% end %>
 <% end %>
