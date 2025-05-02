@@ -1,5 +1,6 @@
 <% content_for :title, "Artwork | #{@artwork.title}" %>
 
-<h1>Editing artwork</h1>
+<h1>Artwork</h1>
+<h2><%= @artwork.title %></h2>
 
 <%= render "form", artwork: @artwork %>

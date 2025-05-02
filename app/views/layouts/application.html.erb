@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html>
   <head>
-    <title><%= content_for(:title) || "Edwinhorneij" %></title>
+    <title><%= "Edwin Horneij#{content_for(:title).present? ? " | #{content_for(:title)}" : ""}" %></title>
     <meta name="viewport" content="width=device-width,initial-scale=1">
     <meta name="apple-mobile-web-app-capable" content="yes">
     <meta name="mobile-web-app-capable" content="yes">
@@ -27,7 +27,7 @@
   <nav>
     <ul>
       <li><a href="/">Edwin Horneij</a></li>
-      <li><a href="#">About</a></li>
+      <li><%= link_to "Artwork", artworks_path %></li>
       <li><a href="#">Contact</a></li>
     </ul>
   </nav>
