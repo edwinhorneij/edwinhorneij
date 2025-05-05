@@ -125,3 +125,11 @@ div.field {
     height: 10rem;
   }
 }
+
+div.checkbox-field {
+  label {
+    display: inline;
+    margin-bottom: 0;
+    vertical-align: baseline;
+  }
+}
