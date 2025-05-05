@@ -22,10 +22,16 @@ module Admin
 
       respond_to do |format|
         if @artwork.save
-          format.html { redirect_to edit_admin_artwork_path(@artwork), notice: "Artwork created." }
+          format.html do
+            flash[:success] = "Artwork created."
+            redirect_to edit_admin_artwork_path(@artwork)
+          end
           format.json { render :show, status: :created, location: @artwork }
         else
-          format.html { render :new, status: :unprocessable_entity }
+          format.html do
+            flash.now[:alert] = error_message @artwork
+            render :new, status: :unprocessable_entity
+          end
           format.json { render json: @artwork.errors, status: :unprocessable_entity }
         end
       end
@@ -35,10 +41,16 @@ module Admin
     def update
       respond_to do |format|
         if @artwork.update(artwork_params)
-          format.html { redirect_to edit_admin_artwork_path(@artwork), notice: "Artwork updated." }
+          format.html do
+            flash[:success] = "Artwork updated."
+            redirect_to edit_admin_artwork_path(@artwork)
+          end
           format.json { render :show, status: :ok, location: @artwork }
         else
-          format.html { render :edit, status: :unprocessable_entity }
+          format.html do
+            flash.now[:alert] = error_message @artwork
+            render :edit, status: :unprocessable_entity
+          end
           format.json { render json: @artwork.errors, status: :unprocessable_entity }
         end
       end
@@ -49,7 +61,10 @@ module Admin
       @artwork.destroy!
 
       respond_to do |format|
-        format.html { redirect_to admin_artworks_path, status: :see_other, notice: "Artwork destroyed." }
+        format.html do
+          flash[:success] = "Artwork deleted."
+          redirect_to admin_artworks_path, status: :see_other
+        end
         format.json { head :no_content }
       end
     end

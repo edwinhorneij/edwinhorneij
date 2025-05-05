@@ -76,6 +76,7 @@ a:hover {
   color: gray;
 }
 
+/* Forms */
 input[type="submit"], button {
   border: none;
   padding: .5rem 1rem;
@@ -132,4 +133,30 @@ div.checkbox-field {
     margin-bottom: 0;
     vertical-align: baseline;
   }
+}
+
+/* Alerts */
+.alert {
+  padding: 1rem;
+  margin-bottom: 2rem;
+}
+
+.alert-success {
+  background: green;
+  color: yellow;
+}
+
+.alert-info {
+  background: dodgerblue;
+  color: white;
+}
+
+.alert-warning {
+  background: yellow;
+  color: black;
+}
+
+.alert-danger {
+  background: red;
+  color: orange;
 }
