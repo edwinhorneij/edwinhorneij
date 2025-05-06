@@ -1,0 +1,10 @@
+<p style="color: green"><%= notice %></p>
+
+<%= render @artwork_image %>
+
+<div>
+  <%= link_to "Edit this artwork image", edit_artwork_image_path(@artwork_image) %> |
+  <%= link_to "Back to artwork images", artwork_images_path %>
+
+  <%= button_to "Destroy this artwork image", @artwork_image, method: :delete %>
+</div>

@@ -1,0 +1,16 @@
+<p style="color: green"><%= notice %></p>
+
+<% content_for :title, "Artwork | #{@artwork.title} | Images" %>
+
+<h1>Artwork images</h1>
+
+<div id="artwork_images">
+  <% @artwork_images.each do |artwork_image| %>
+    <%= render artwork_image %>
+    <p>
+      <%= link_to "Edit", edit_admin_artwork_image_path(artwork_image) %>
+    </p>
+  <% end %>
+</div>
+
+<%= link_to "New artwork image", new_admin_artwork_artwork_image_path(@artwork) %>

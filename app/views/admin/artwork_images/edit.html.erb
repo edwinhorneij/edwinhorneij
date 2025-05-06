@@ -1,0 +1,9 @@
+<% content_for :title, "Editing artwork image" %>
+
+<h1>Editing artwork image</h1>
+
+<%= image_tag @artwork_image.image_file.representation(resize_to_limit: [300, 300]) %>
+
+<%= form_with(model: [:admin, @artwork_image]) do |form| %>
+  <%= render "form", form: form, artwork_image: @artwork_image %>
+<% end %>

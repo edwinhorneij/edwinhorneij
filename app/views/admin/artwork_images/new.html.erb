@@ -1,0 +1,7 @@
+<% content_for :title, "New artwork image" %>
+
+<h1>New artwork image</h1>
+<%= form_with(model: [:admin, @artwork, @artwork_image]) do |form| %>
+  <%= form.hidden_field :artwork_id, value: @artwork.id %>
+  <%= render "form", form: form, artwork_image: @artwork_image %>
+<% end %>

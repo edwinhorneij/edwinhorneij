@@ -4,3 +4,5 @@
 <h2><%= @artwork.title %></h2>
 
 <%= render "form", artwork: @artwork %>
+
+<%= link_to "Images", admin_artwork_artwork_images_path(@artwork) %>
