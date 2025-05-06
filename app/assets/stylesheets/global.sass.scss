@@ -77,14 +77,15 @@ a:hover {
 }
 
 /* Forms */
-input[type="submit"], button {
+input[type="submit"], button, a.button {
+  display: inline-block;
   border: none;
   padding: .5rem 1rem;
-  border-radius: 6px;
+  //border-radius: 6px;
   margin-right: .5rem;
 }
 
-input[type="submit"]:hover, button:hover {
+input[type="submit"]:hover, button:hover, a.button:hover {
   cursor: pointer;
 }
 
@@ -94,7 +95,8 @@ input[type="submit"]:hover, button:hover {
 }
 
 .button-standard:hover {
-  background: gray;
+  background: yellowgreen;
+  color: white;
 }
 
 .button-cancel {
@@ -103,7 +105,7 @@ input[type="submit"]:hover, button:hover {
 }
 
 .button-cancel:hover {
-  background: gray;
+  background: #e4e4e4;
 }
 
 div.field {
@@ -177,4 +179,56 @@ div.checkbox-field {
   max-height: 0;
   margin: 0;
   padding: 0 !important;
+}
+
+/* Tables */
+table {
+  width: 100%;
+  border-collapse: collapse;
+
+  thead {
+    border-bottom: 1px solid #ccc;
+
+    th {
+      padding: .5rem;
+      text-align: left;
+    }
+
+    th.id {
+      width: 2rem;
+    }
+
+    th.actions {
+      width: 3rem;
+      text-align: right;
+    }
+  }
+
+  tbody {
+    tr {
+      border-bottom: 1px solid #ccc;
+
+      td {
+        padding: .5rem;
+      }
+    }
+  }
+}
+
+/* Admin */
+body#admin-body {
+
+  > header {
+    background: #ccc;
+  }
+
+  > main {
+
+    > header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+  }
+
 }
