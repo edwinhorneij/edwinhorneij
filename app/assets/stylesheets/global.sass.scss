@@ -118,7 +118,8 @@ div.field {
     font-size:.85rem;
   }
 
-  input[type="text"], input[type="email"], input[type="password"], input[type="number"], textarea {
+  input[type="text"], input[type="email"], input[type="password"], input[type="number"],
+  input[type="file"], textarea {
     border: 1px solid #ccc;
     padding: .5rem;
     width: 100%;
@@ -219,7 +220,7 @@ table {
 body#admin-body {
 
   > header {
-    background: #ccc;
+    background: #e4e4e4;
   }
 
   > main {
@@ -251,5 +252,19 @@ body#admin-body {
 
   .column-30 {
     width: 30%;
+  }
+}
+
+/* Admin subnavigation */
+nav.subnav {
+  display: flex;
+  flex-direction: column;
+  //justify-content: space-between;
+  //align-items: center;
+  //margin-bottom: 1rem;
+
+  a {
+    display: block;
+    margin-bottom: 1rem;
   }
 }

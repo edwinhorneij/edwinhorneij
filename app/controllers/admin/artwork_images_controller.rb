@@ -27,10 +27,16 @@ module Admin
 
       respond_to do |format|
         if @artwork_image.save
-          format.html { redirect_to @artwork_image, notice: "Artwork image was successfully created." }
+          format.html do
+            flash[:success] = "Artwork image created."
+            redirect_to edit_admin_artwork_image_path(@artwork_image)
+          end
           format.json { render :show, status: :created, location: @artwork_image }
         else
-          format.html { render :new, status: :unprocessable_entity }
+          format.html do
+            flash.now[:alert] = error_message @artwork_image
+            render :new, status: :unprocessable_entity
+          end
           format.json { render json: @artwork_image.errors, status: :unprocessable_entity }
         end
       end
@@ -40,10 +46,16 @@ module Admin
     def update
       respond_to do |format|
         if @artwork_image.update(artwork_image_params)
-          format.html { redirect_to @artwork_image, notice: "Artwork image was successfully updated." }
+          format.html do
+            flash[:success] = "Artwork image updated."
+            redirect_to edit_admin_artwork_image_path(@artwork_image)
+          end
           format.json { render :show, status: :ok, location: @artwork_image }
         else
-          format.html { render :edit, status: :unprocessable_entity }
+          format.html do
+            flash.now[:alert] = error_message @artwork_image
+            render :edit, status: :unprocessable_entity
+          end
           format.json { render json: @artwork_image.errors, status: :unprocessable_entity }
         end
       end

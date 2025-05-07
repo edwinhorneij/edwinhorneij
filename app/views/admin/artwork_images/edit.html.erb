@@ -1,9 +1,24 @@
-<% content_for :title, "Editing artwork image" %>
+<% content_for :title, "Artwork | #{@artwork_image.artwork.title} | Images | #{@artwork_image.id}" %>
 
-<h1>Editing artwork image</h1>
+<header>
+  <h1><%= [
+            link_to("Artwork", admin_artworks_path),
+            link_to(@artwork_image.artwork.title, edit_admin_artwork_path(@artwork_image.artwork)),
+            "Images",
+            @artwork_image.id
+          ].join(" / ").html_safe %></h1>
+</header>
 
-<%= image_tag @artwork_image.image_file.representation(resize_to_limit: [300, 300]) %>
+<%= tag.div class: "row" do %>
+  <%= tag.div class: "column column-70" do %>
+    <%= image_tag @artwork_image.image_file.representation(resize_to_limit: [300, 300]) %>
 
-<%= form_with(model: [:admin, @artwork_image]) do |form| %>
-  <%= render "form", form: form, artwork_image: @artwork_image %>
+    <%= form_with(model: [:admin, @artwork_image]) do |form| %>
+      <%= render "form", form: form, artwork_image: @artwork_image %>
+    <% end %>
+  <% end %>
+
+  <%= tag.div class: "column column-30" do %>
+      <%= render partial: "admin/artworks/subnav", locals: { artwork: @artwork_image.artwork } %>
+  <% end %>
 <% end %>

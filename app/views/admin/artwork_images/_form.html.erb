@@ -1,9 +1,9 @@
 
   <%= tag.div class: "field" do %>
-    <%= tag.label :image_file %>
+    <%= form.label :image_file %>
     <%= form.file_field :image_file %>
   <% end %>
 
   <%= tag.div class: "field" do %>
-    <%= form.submit %>
+    <%= form.submit class: "button-standard" %>
   <% end %>

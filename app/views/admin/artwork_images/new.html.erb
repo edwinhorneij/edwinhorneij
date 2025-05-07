@@ -1,7 +1,23 @@
-<% content_for :title, "New artwork image" %>
+<% content_for :title, "Artwork | #{@artwork.title} | Images | New" %>
 
-<h1>New artwork image</h1>
-<%= form_with(model: [:admin, @artwork, @artwork_image]) do |form| %>
-  <%= form.hidden_field :artwork_id, value: @artwork.id %>
-  <%= render "form", form: form, artwork_image: @artwork_image %>
+<header>
+  <h1><%= [
+            link_to("Artwork", admin_artworks_path),
+            link_to(@artwork.title, edit_admin_artwork_path(@artwork)),
+            "Images",
+            "New"
+          ].join(" / ").html_safe %></h1>
+</header>
+
+<%= tag.div class: "row" do %>
+  <%= tag.div class: "column column-70" do %>
+    <%= form_with(model: [:admin, @artwork, @artwork_image]) do |form| %>
+      <%= form.hidden_field :artwork_id, value: @artwork.id %>
+      <%= render "form", form: form, artwork_image: @artwork_image %>
+    <% end %>
+  <% end %>
+
+  <%= tag.div class: "column column-30" do %>
+    <%= render partial: "admin/artworks/subnav", locals: { artwork: @artwork } %>
+  <% end %>
 <% end %>
