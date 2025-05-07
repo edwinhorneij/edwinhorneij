@@ -1,7 +1,7 @@
 <% content_for :title, "Artwork | New" %>
 
 <header>
-  <h1>Artwork / New</h1>
+  <h1><%= link_to "Artwork", admin_artworks_path %> / New</h1>
 </header>
 
 <%= render "form", artwork: @artwork %>

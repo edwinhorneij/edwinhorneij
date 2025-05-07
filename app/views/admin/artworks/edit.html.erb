@@ -1,7 +1,7 @@
 <% content_for :title, "Artwork | #{@artwork.title}" %>
 
 <header>
-  <h1>Artwork / <%= @artwork.title %></h1>
+  <h1><%= link_to "Artwork", admin_artworks_path %> / <%= @artwork.title %></h1>
 </header>
 
 <%= tag.div class: "row" do %>
@@ -10,6 +10,6 @@
   <% end %>
 
   <%= tag.div class: "column column-30" do %>
-    <%= link_to "Images", admin_artwork_artwork_images_path(@artwork) %>
+    <%= render partial: "admin/artworks/subnav", locals: { artwork: @artwork } %>
   <% end %>
 <% end %>

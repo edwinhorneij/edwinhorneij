@@ -1,7 +1,6 @@
 <div id="<%= dom_id artwork_image %>">
   <p>
-    <strong>Artwork:</strong>
-    <%= artwork_image.artwork_id %>
+    <%= image_tag artwork_image.image_file.representation(resize_to_limit: [300, 300]) %>
   </p>
 
 </div>
