@@ -1,8 +1,15 @@
 <% content_for :title, "Artwork | #{@artwork.title}" %>
 
-<h1>Artwork</h1>
-<h2><%= @artwork.title %></h2>
+<header>
+  <h1>Artwork / <%= @artwork.title %></h1>
+</header>
 
-<%= render "form", artwork: @artwork %>
+<%= tag.div class: "row" do %>
+  <%= tag.div class: "column column-70" do %>
+    <%= render "form", artwork: @artwork %>
+  <% end %>
 
-<%= link_to "Images", admin_artwork_artwork_images_path(@artwork) %>
+  <%= tag.div class: "column column-30" do %>
+    <%= link_to "Images", admin_artwork_artwork_images_path(@artwork) %>
+  <% end %>
+<% end %>
