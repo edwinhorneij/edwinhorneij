@@ -1,5 +1,3 @@
-<p style="color: green"><%= notice %></p>
-
 <% content_for :title, "Artwork | #{@artwork.title} | Images" %>
 
 <header>
@@ -10,11 +8,15 @@
 <div id="artwork_images">
   <%= tag.div class: "row" do %>
     <%= tag.div class: "column column-70" do %>
-      <% @artwork_images.each do |artwork_image| %>
-        <%= render artwork_image %>
-        <p>
-          <%= link_to "Edit", edit_admin_artwork_image_path(artwork_image) %>
-        </p>
+      <% if @artwork_images.any? %>
+        <% @artwork_images.each do |artwork_image| %>
+          <%= render artwork_image %>
+          <p>
+            <%= link_to "Edit", edit_admin_artwork_image_path(artwork_image) %>
+          </p>
+        <% end %>
+      <% else %>
+        <%= tag.p "No images found. #{link_to "Add one.", new_admin_artwork_artwork_image_path(@artwork)}".html_safe %>
       <% end %>
     <% end %>
 

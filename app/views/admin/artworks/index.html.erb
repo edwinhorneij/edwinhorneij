@@ -6,23 +6,27 @@
 </header>
 
 <div id="artworks">
-  <%= tag.table  do %>
-    <%= tag.thead do %>
-      <%= tag.tr do %>
-        <%= tag.th "ID", class: "id" %>
-        <%= tag.th "Title" %>
-        <%= tag.th nil, class: "actions" %>
+  <% if @artworks.any? %>
+    <%= tag.table  do %>
+      <%= tag.thead do %>
+        <%= tag.tr do %>
+          <%= tag.th "ID", class: "id" %>
+          <%= tag.th "Title" %>
+          <%= tag.th nil, class: "actions" %>
+        <% end %>
       <% end %>
-    <% end %>
 
-    <%= tag.tbody do %>
-      <% @artworks.each do |artwork| %>
-        <%= tag.td artwork.id %>
-        <%= tag.td artwork.title %>
-        <%= tag.td class: "actions" do %>
-          <%= link_to "Edit", edit_admin_artwork_path(artwork) %>
+      <%= tag.tbody do %>
+        <% @artworks.each do |artwork| %>
+          <%= tag.td artwork.id %>
+          <%= tag.td artwork.title %>
+          <%= tag.td class: "actions" do %>
+            <%= link_to "Edit", edit_admin_artwork_path(artwork) %>
+          <% end %>
         <% end %>
       <% end %>
     <% end %>
+  <% else %>
+    <%= tag.p "No artwork found. #{link_to "Add one.", new_admin_artwork_path}".html_safe %>
   <% end %>
 </div>
