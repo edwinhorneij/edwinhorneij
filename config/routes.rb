@@ -21,10 +21,10 @@ Rails.application.routes.draw do
   # resources :contacts, only: [:new, :create]
 
   namespace :admin do
-    # concern :deactivatable do
-    #   patch :deactivate, on: :member
-    #   patch :reactivate, on: :member
-    # end
+    concern :deactivatable do
+      patch :deactivate, on: :member
+      patch :reactivate, on: :member
+    end
 
     root "artworks#index"
 
@@ -34,7 +34,7 @@ Rails.application.routes.draw do
 
     # resources :articles, except: [:show], concerns: :deactivatable
 
-    resources :users, except: :show do # , concerns: :deactivatable
+    resources :users, except: :show, concerns: :deactivatable do
       member do
         get :edit_password
         patch :update_password

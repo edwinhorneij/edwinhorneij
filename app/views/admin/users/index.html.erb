@@ -13,18 +13,25 @@
           <%= tag.th "ID", class: "id" %>
           <%= tag.th "Name" %>
           <%= tag.th "Email" %>
+          <%= tag.th "Status" %>
           <%= tag.th nil, class: "actions" %>
         <% end %>
       <% end %>
 
       <%= tag.tbody do %>
         <% @users.each do |user| %>
-          <%= tag.tr do %>
+          <%= tag.tr class: (user.kept? ? "active" : "inactive") do %>
             <%= tag.td user.id %>
             <%= tag.td user.name %>
             <%= tag.td user.email %>
+            <%= tag.td user.kept? ? "Active" : "Inactive" %>
             <%= tag.td class: "actions" do %>
-              <%= link_to "Edit", edit_admin_user_path(user) %>
+              <%= link_to '<i data-feather="edit-2"></i>'.html_safe, edit_admin_user_path(user) %>
+              <% if user.kept? %>
+                <%= button_to '<i data-feather="toggle-left"></i>'.html_safe, deactivate_admin_user_path(user), { method: :patch } %>
+              <% else %>
+                <%= button_to '<i data-feather="toggle-right"></i>'.html_safe, reactivate_admin_user_path(user), { method: :patch } %>
+              <% end %>
             <% end %>
           <% end %>
         <% end %>

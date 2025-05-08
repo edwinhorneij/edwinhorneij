@@ -200,8 +200,7 @@ table {
     }
 
     th.actions {
-      width: 3rem;
-      text-align: right;
+      width: 9rem;
     }
   }
 
@@ -213,6 +212,22 @@ table {
 
       td {
         padding: .5rem;
+      }
+
+      td.actions {
+        text-align: right;
+
+        form.button_to {
+          display: inline-block;
+
+          button {
+            background: none;
+            border: none;
+            margin: 0;
+            padding: 0;
+            color: green;
+          }
+        }
       }
     }
   }

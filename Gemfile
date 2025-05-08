@@ -48,9 +48,9 @@ gem "image_processing", "~> 1.2"
 gem "devise"
 gem "rolify"
 
-# # Flag records as discarded
-# gem "discard", "~> 1.2"
-#
+# Flag records as discarded
+gem "discard", "~> 1.4"
+
 # # Replace IDs with human-readable slugs in URLs
 # gem "friendly_id", "~> 5.4.0"
 #
