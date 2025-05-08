@@ -5,7 +5,7 @@
   <%= link_to "New Artwork", new_admin_artwork_path, class: "button button-standard" %>
 </header>
 
-<div id="artworks">
+<main>
   <% if @artworks.any? %>
     <%= tag.table  do %>
       <%= tag.thead do %>
@@ -29,4 +29,4 @@
   <% else %>
     <%= tag.p "No artwork found. #{link_to "Add one.", new_admin_artwork_path}".html_safe %>
   <% end %>
-</div>
+</main>

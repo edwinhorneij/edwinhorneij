@@ -1,0 +1,34 @@
+<% content_for :title, "Users" %>
+
+<header>
+  <h1>Users</h1>
+  <%= link_to "New User", new_admin_user_path, class: "button button-standard" %>
+</header>
+
+<main>
+  <% if @users.any? %>
+    <%= tag.table  do %>
+      <%= tag.thead do %>
+        <%= tag.tr do %>
+          <%= tag.th "ID", class: "id" %>
+          <%= tag.th "Name" %>
+          <%= tag.th "Email" %>
+          <%= tag.th nil, class: "actions" %>
+        <% end %>
+      <% end %>
+
+      <%= tag.tbody do %>
+        <% @users.each do |user| %>
+          <%= tag.td user.id %>
+          <%= tag.td user.name %>
+          <%= tag.td user.email %>
+          <%= tag.td class: "actions" do %>
+            <%= link_to "Edit", edit_admin_user_path(user) %>
+          <% end %>
+        <% end %>
+      <% end %>
+    <% end %>
+  <% else %>
+    <%= tag.p "No user found. #{link_to "Add one.", new_admin_user_path}".html_safe %>
+  <% end %>
+</main>

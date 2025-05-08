@@ -33,9 +33,9 @@ Rails.application.routes.draw do
     end
 
     # resources :articles, except: [:show], concerns: :deactivatable
-    #
-    # resources :users, concerns: :deactivatable
-    #
+
+    resources :users, except: :show # , concerns: :deactivatable
+
     # resources :contacts, only: %i[ index show ]
   end
 end

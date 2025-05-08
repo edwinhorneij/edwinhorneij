@@ -206,8 +206,10 @@ table {
   }
 
   tbody {
+    border-bottom: 1px solid #ccc;
+    
     tr {
-      border-bottom: 1px solid #ccc;
+      border-bottom: 1px dashed #ccc;
 
       td {
         padding: .5rem;
