@@ -220,16 +220,29 @@ table {
 body#admin-body {
 
   > header {
-    background: #e4e4e4;
+    padding: 1.5rem 2rem;
+    background: black;
   }
 
   > main {
 
-    > header {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
+    padding: 0;
+
+    > nav#sidebar {
+      background: #e4e4e4;
     }
+
+    > div#content {
+
+      padding: 1rem 1rem 2rem 2rem;
+
+      > header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+      }
+    }
+
   }
 
 }
@@ -246,12 +259,20 @@ body#admin-body {
 
   }
 
+  .column-80 {
+    width: 80%;
+  }
+
   .column-70 {
     width: 70%;
   }
 
   .column-30 {
     width: 30%;
+  }
+
+  .column-20 {
+    width: 20%;
   }
 }
 
