@@ -1,4 +1,6 @@
-<nav class="subnav">
-  <%= link_to "Details", edit_admin_artwork_path(artwork) %>
-  <%= link_to "Images", admin_artwork_artwork_images_path(artwork) %>
-</nav>
+<%= tag.nav class: "subnav" do %>
+  <%= tag.ul do %>
+    <%= tag.li link_to("Details", edit_admin_artwork_path(artwork), class: (controller_name == "artworks" ? "active" : "")) %>
+    <%= tag.li link_to("Images", admin_artwork_artwork_images_path(artwork), class: (controller_name == "artwork_images" ? "active" : "")) %>
+  <% end %>
+<% end %>

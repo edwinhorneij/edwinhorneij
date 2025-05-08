@@ -257,14 +257,30 @@ body#admin-body {
 
 /* Admin subnavigation */
 nav.subnav {
-  display: flex;
-  flex-direction: column;
-  //justify-content: space-between;
-  //align-items: center;
-  //margin-bottom: 1rem;
 
-  a {
-    display: block;
-    margin-bottom: 1rem;
+  ul {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+
+    li {
+
+      a {
+        display: block;
+        background: #e4e4e4;
+        padding: .5rem 1rem;
+      }
+
+      a:hover {
+        background: green;
+        color: white;
+      }
+
+      a.active {
+        background: green;
+        color: white;
+      }
+    }
   }
+
 }
