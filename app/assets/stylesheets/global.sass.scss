@@ -230,6 +230,23 @@ table {
         }
       }
     }
+
+    tr.inactive {
+      color: #ccc;
+
+      td.actions {
+
+        a {
+          color: #ccc;
+        }
+
+        form.button_to {
+          button {
+            color: #ccc;
+          }
+        }
+      }
+    }
   }
 }
 
