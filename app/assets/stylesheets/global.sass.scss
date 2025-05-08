@@ -230,6 +230,22 @@ body#admin-body {
 
     > nav#sidebar {
       background: #e4e4e4;
+      padding-top: 1rem;
+
+      > ul {
+        list-style: none;
+        margin: 0;
+        padding: 0;
+
+        > li {
+
+          a {
+            font-size: 1rem;
+            display: block;
+            padding: .5rem 1.5rem;
+          }
+        }
+      }
     }
 
     > div#content {
