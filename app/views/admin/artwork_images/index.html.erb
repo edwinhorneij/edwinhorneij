@@ -7,14 +7,31 @@
 
 <div id="artwork_images">
   <%= tag.div class: "row" do %>
-    <%= tag.div class: "column column-70" do %>
+    <%= tag.div class: "column column-70 pr-2" do %>
       <% if @artwork_images.any? %>
-        <% @artwork_images.each do |artwork_image| %>
-          <%= render artwork_image %>
-          <p>
-            <%= link_to "Edit", edit_admin_artwork_image_path(artwork_image) %>
-          </p>
+
+        <%= tag.table do %>
+          <%= tag.thead do %>
+            <%= tag.tr do %>
+              <%= tag.th "ID", class: "id" %>
+              <%= tag.th "Image" %>
+              <%= tag.th class: "actions" %>
+            <% end %>
+          <% end %>
+
+          <%= tag.tbody do %>
+            <% @artwork_images.each do |artwork_image| %>
+              <%= tag.tr do %>
+                <%= tag.td artwork_image.id %>
+                <%= tag.td image_tag artwork_image.image_file.representation(resize_to_limit: [90, 90]) %>
+                <%= tag.td class: "actions" do %>
+                  <%= link_to "Edit", edit_admin_artwork_image_path(artwork_image) %>
+                <% end %>
+              <% end %>
+            <% end %>
+          <% end %>
         <% end %>
+
       <% else %>
         <%= tag.p "No images found. #{link_to "Add one.", new_admin_artwork_artwork_image_path(@artwork)}".html_safe %>
       <% end %>
