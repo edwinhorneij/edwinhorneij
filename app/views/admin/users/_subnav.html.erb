@@ -1,0 +1,6 @@
+<%= tag.nav class: "subnav" do %>
+  <%= tag.ul do %>
+    <%= tag.li link_to("Details", edit_admin_user_path(user), class: (current == "details" ? "active" : "")) %>
+    <%= tag.li link_to("Password", edit_password_admin_user_path(user), class: (current == "password" ? "active" : "")) %>
+  <% end %>
+<% end %>

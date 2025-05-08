@@ -1,6 +1,6 @@
 module Admin
   class UsersController < Admin::BaseController
-    before_action :set_user, only: %i[ edit update destroy ]
+    before_action :set_user, only: %i[ edit update destroy edit_password update_password ]
 
     def index
       @users = User.all
@@ -37,6 +37,19 @@ module Admin
     def destroy
       @user.destroy!
       redirect_to admin_users_path, status: :see_other, notice: "User destroyed."
+    end
+
+    def edit_password
+    end
+
+    def update_password
+      if @user.update(user_params)
+        flash[:notice] = "Password updated."
+        redirect_to edit_admin_user_path(@user)
+      else
+        flash.now[:alert] = error_message @user
+        render :edit_password, status: :unprocessable_entity
+      end
     end
 
     private

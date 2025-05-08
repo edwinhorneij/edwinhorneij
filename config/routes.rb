@@ -34,7 +34,12 @@ Rails.application.routes.draw do
 
     # resources :articles, except: [:show], concerns: :deactivatable
 
-    resources :users, except: :show # , concerns: :deactivatable
+    resources :users, except: :show do # , concerns: :deactivatable
+      member do
+        get :edit_password
+        patch :update_password
+      end
+    end
 
     # resources :contacts, only: %i[ index show ]
   end

@@ -1,0 +1,15 @@
+<% content_for :title, "Users | #{@user.name}" %>
+
+<header>
+  <h1><%= link_to "Users", admin_users_path %> / <%= @user.name %></h1>
+</header>
+
+<%= tag.main class: "row" do %>
+  <%= tag.div class: "column column-70" do %>
+    <%= render "form", user: @user %>
+  <% end %>
+
+  <%= tag.div class: "column column-30" do %>
+    <%= render partial: "admin/users/subnav", locals: { user: @user, current: "details" } %>
+  <% end %>
+<% end %>

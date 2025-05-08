@@ -1,0 +1,33 @@
+<%= form_with model: [:admin, @user] do |form| %>
+
+  <%= tag.div class: "field" do %>
+    <%= form.label :first_name %>
+    <%= form.text_field :first_name %>
+  <% end %>
+
+  <%= tag.div class: "field" do %>
+    <%= form.label :last_name %>
+    <%= form.text_field :last_name %>
+  <% end %>
+
+  <%= tag.div class: "field" do %>
+    <%= form.label :email %>
+    <%= form.email_field :email %>
+  <% end %>
+
+  <% unless @user.persisted? %>
+    <%= tag.div class: "field" do %>
+      <%= form.label :password %>
+      <%= form.password_field :password %>
+    <% end %>
+
+    <%= tag.div class: "field" do %>
+      <%= form.label :password_confirmation %>
+      <%= form.password_field :password_confirmation %>
+    <% end %>
+  <% end %>
+
+  <%= form.submit "Submit", class: "button-standard" %>
+  <%= tag.button "Cancel", type: "button", class: "button-cancel", onclick: "location.href='#{admin_users_path}'; return false;" %>
+
+<% end %>

@@ -28,6 +28,6 @@
 
   <%= tag.div class: "field" do %>
     <%= form.submit "Submit", { class: "button-standard" } %>
-    <%= button_tag "Cancel", type: :button, class: "button-cancel", onclick: "window.history.back()" %>
+    <%= button_tag "Cancel", type: :button, class: "button-cancel", onclick: "location.href = '#{admin_artworks_path}'; return false;" %>
   <% end %>
 <% end %>

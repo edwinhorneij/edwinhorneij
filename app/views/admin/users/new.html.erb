@@ -1,0 +1,11 @@
+<% content_for :title, "Users | New" %>
+
+<header>
+  <h1><%= link_to "Users", admin_users_path %> / New</h1>
+</header>
+
+<%= tag.main class: "row" do %>
+  <%= tag.div class: "column column-70" do %>
+    <%= render "form", user: @user %>
+  <% end %>
+<% end %>
