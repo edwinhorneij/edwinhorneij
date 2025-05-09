@@ -21,7 +21,11 @@
           <%= tag.td artwork.id %>
           <%= tag.td artwork.title %>
           <%= tag.td class: "actions" do %>
-            <%= link_to "Edit", edit_admin_artwork_path(artwork) %>
+            <%= tag.td class: "actions" do %>
+              <%= admin_edit_button(artwork) %>
+              <%#= admin_deactivate_button(artwork) if artwork.kept? %>
+              <%#= admin_reactivate_button(artwork) if artwork.discarded? %>
+            <% end %>
           <% end %>
         <% end %>
       <% end %>
