@@ -29,6 +29,7 @@
               <%= admin_edit_button(user) %>
               <%= admin_deactivate_button(user) if user.kept? %>
               <%= admin_reactivate_button(user) if user.discarded? %>
+              <%= admin_destroy_button(user) %>
             <% end %>
           <% end %>
         <% end %>

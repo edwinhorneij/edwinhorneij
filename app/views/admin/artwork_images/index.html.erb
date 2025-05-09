@@ -28,6 +28,7 @@
                   <%= admin_edit_button(artwork_image) %>
                   <%= admin_deactivate_button(artwork_image) if artwork_image.kept? %>
                   <%= admin_reactivate_button(artwork_image) if artwork_image.discarded? %>
+                  <%= admin_destroy_button(artwork_image) %>
                 <% end %>
               <% end %>
             <% end %>
