@@ -16,7 +16,7 @@ module ApplicationHelper
   end
 
   def admin_edit_button(obj)
-    path = edit_polymorphic_path [:admin, obj].flatten
+    path = edit_polymorphic_path [ :admin, obj ].flatten
     link_to(feather_icon("edit-2"), path, aria: { label: "Edit" }, title: "Edit")
   end
 
@@ -57,7 +57,7 @@ module ApplicationHelper
   end
 
   def admin_destroy_button(obj)
-    path = polymorphic_path [:admin, obj].flatten
+    path = polymorphic_path [ :admin, obj ].flatten
     html_options = {
       method: :delete,
       aria: { label: "Permanently delete" },
