@@ -28,8 +28,8 @@ Rails.application.routes.draw do
 
     root "artworks#index"
 
-    resources :artworks, except: :show do # , concerns: :deactivatable do
-      resources :artwork_images, except: :show, shallow: true # , concerns: :deactivatable
+    resources :artworks, except: :show, concerns: :deactivatable do
+      resources :artwork_images, except: :show, shallow: true, concerns: :deactivatable
     end
 
     # resources :articles, except: [:show], concerns: :deactivatable

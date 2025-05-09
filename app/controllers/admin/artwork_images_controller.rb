@@ -1,6 +1,6 @@
 module Admin
   class ArtworkImagesController < Admin::BaseController
-    before_action :set_artwork_image, only: %i[ show edit update destroy ]
+    before_action :set_artwork_image, only: %i[ show edit update destroy deactivate reactivate]
     before_action :set_artwork, only: %i[ index new create ]
 
     # GET /artwork_images or /artwork_images.json
@@ -66,9 +66,21 @@ module Admin
       @artwork_image.destroy!
 
       respond_to do |format|
-        format.html { redirect_to artwork_images_path, status: :see_other, notice: "Artwork image was successfully destroyed." }
+        format.html { redirect_to admin_artwork_artwork_images_path(@artwork_image.artwork), status: :see_other, notice: "Artwork image destroyed." }
         format.json { head :no_content }
       end
+    end
+
+    def deactivate
+      @artwork_image.deactivate
+      flash[:notice] = "Artwork image deactivated."
+      redirect_to admin_artwork_artwork_images_path(@artwork_image.artwork)
+    end
+
+    def reactivate
+      @artwork_image.reactivate
+      flash[:notice] = "Artwork reactivated."
+      redirect_to admin_artwork_artwork_images_path(@artwork_image.artwork)
     end
 
     private

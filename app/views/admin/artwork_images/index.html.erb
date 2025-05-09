@@ -21,11 +21,13 @@
 
           <%= tag.tbody do %>
             <% @artwork_images.each do |artwork_image| %>
-              <%= tag.tr do %>
+              <%= tag.tr class: (artwork_image.kept? ? "active" : "inactive") do %>
                 <%= tag.td artwork_image.id %>
                 <%= tag.td image_tag artwork_image.image_file.representation(resize_to_limit: [90, 90]) %>
                 <%= tag.td class: "actions" do %>
-                  <%= link_to "Edit", edit_admin_artwork_image_path(artwork_image) %>
+                  <%= admin_edit_button(artwork_image) %>
+                  <%= admin_deactivate_button(artwork_image) if artwork_image.kept? %>
+                  <%= admin_reactivate_button(artwork_image) if artwork_image.discarded? %>
                 <% end %>
               <% end %>
             <% end %>

@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.0].define(version: 2025_05_08_223550) do
+ActiveRecord::Schema[8.0].define(version: 2025_05_09_230618) do
   # These are extensions that must be enabled in order to support this database
   enable_extension "pg_catalog.plpgsql"
 
@@ -46,7 +46,9 @@ ActiveRecord::Schema[8.0].define(version: 2025_05_08_223550) do
     t.bigint "artwork_id", null: false
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
+    t.datetime "discarded_at"
     t.index ["artwork_id"], name: "index_artwork_images_on_artwork_id"
+    t.index ["discarded_at"], name: "index_artwork_images_on_discarded_at"
   end
 
   create_table "artworks", force: :cascade do |t|
@@ -55,6 +57,8 @@ ActiveRecord::Schema[8.0].define(version: 2025_05_08_223550) do
     t.text "notes"
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
+    t.datetime "discarded_at"
+    t.index ["discarded_at"], name: "index_artworks_on_discarded_at"
   end
 
   create_table "roles", force: :cascade do |t|

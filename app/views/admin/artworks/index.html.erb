@@ -7,6 +7,7 @@
 
 <main>
   <% if @artworks.any? %>
+
     <%= tag.table  do %>
       <%= tag.thead do %>
         <%= tag.tr do %>
@@ -18,18 +19,21 @@
 
       <%= tag.tbody do %>
         <% @artworks.each do |artwork| %>
-          <%= tag.td artwork.id %>
-          <%= tag.td artwork.title %>
-          <%= tag.td class: "actions" do %>
+          <%= tag.tr class: (artwork.kept? ? "active" : "inactive") do %>
+            <%= tag.td artwork.id %>
+            <%= tag.td artwork.title %>
             <%= tag.td class: "actions" do %>
-              <%= admin_edit_button(artwork) %>
-              <%#= admin_deactivate_button(artwork) if artwork.kept? %>
-              <%#= admin_reactivate_button(artwork) if artwork.discarded? %>
+              <%= tag.td class: "actions" do %>
+                <%= admin_edit_button(artwork) %>
+                <%= admin_deactivate_button(artwork) if artwork.kept? %>
+                <%= admin_reactivate_button(artwork) if artwork.discarded? %>
+              <% end %>
             <% end %>
           <% end %>
         <% end %>
       <% end %>
     <% end %>
+
   <% else %>
     <%= tag.p "No artwork found. #{link_to "Add one.", new_admin_artwork_path}".html_safe %>
   <% end %>
