@@ -1,7 +1,7 @@
 <% content_for :title, "Artwork | #{@artwork.title} | Images" %>
 
 <header>
-  <h1><%= link_to "Artwork", admin_artworks_path %> / <%= link_to @artwork.title, admin_artwork_path(@artwork) %> / Images</h1>
+  <h1><%= link_to "Artwork", admin_artworks_path %> / <%= link_to @artwork.title, edit_admin_artwork_path(@artwork) %> / Images</h1>
   <%= link_to "New Image", new_admin_artwork_artwork_image_path(@artwork), class: "button button-standard" %>
 </header>
 
