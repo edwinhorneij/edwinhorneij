@@ -256,6 +256,18 @@ body#admin-body {
   > header {
     padding: 1.5rem 2rem;
     background: black;
+
+    > nav > ul > li > a {
+      color: white;
+    }
+
+    > nav > ul > li > a:hover {
+      color: gray;
+    }
+
+    > nav > ul > li > #sign-out-form > button {
+      color: white;
+    }
   }
 
   > main {
