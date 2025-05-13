@@ -1,0 +1,67 @@
+/* Tables */
+table {
+  width: 100%;
+  border-collapse: collapse;
+
+  thead {
+    border-bottom: 1px solid #ccc;
+
+    th {
+      padding: .5rem;
+      text-align: left;
+    }
+
+    th.id {
+      width: 2rem;
+    }
+
+    th.actions {
+      width: 9rem;
+    }
+  }
+
+  tbody {
+    border-bottom: 1px solid #ccc;
+
+    tr {
+      border-bottom: 1px dashed #ccc;
+
+      td {
+        padding: .5rem;
+      }
+
+      td.actions {
+        text-align: right;
+
+        form.button_to {
+          display: inline-block;
+
+          button {
+            background: none;
+            border: none;
+            margin: 0;
+            padding: 0;
+            color: green;
+          }
+        }
+      }
+    }
+
+    tr.inactive {
+      color: #ccc;
+
+      td.actions {
+
+        a {
+          color: #ccc;
+        }
+
+        form.button_to {
+          button {
+            color: #ccc;
+          }
+        }
+      }
+    }
+  }
+}
