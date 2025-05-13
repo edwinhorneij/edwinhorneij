@@ -1,2 +1,5 @@
 // Entry point for your Sass build
 @use "global.sass.scss";
+@use "../shared/alerts.sass.scss";
+@use "../shared/fade.sass.scss";
+@use "../shared/forms.sass.scss";
