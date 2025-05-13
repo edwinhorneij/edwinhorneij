@@ -3,8 +3,9 @@ input[type="submit"], button, a.button {
   display: inline-block;
   border: none;
   padding: .5rem 1rem;
-  //border-radius: 6px;
   margin-right: .5rem;
+  font-size: 1rem;
+  line-height: 1.25rem;
 }
 
 input[type="submit"]:hover, button:hover, a.button:hover {
