@@ -30,6 +30,13 @@
       <li><%= link_to "Artwork", artworks_path %></li>
       <li><a href="#">Contact</a></li>
     </ul>
+
+    <% if current_user&.has_role?(:administrator) %>
+      <ul>
+        <li><%= link_to "Admin", admin_root_path %></li>
+        <li id="sign-out-form-container"><%= button_to "Sign Out", destroy_user_session_path, method: :delete, form: { id: "sign-out-form" } %></li>
+      </ul>
+    <% end %>
   </nav>
   </header>
 
