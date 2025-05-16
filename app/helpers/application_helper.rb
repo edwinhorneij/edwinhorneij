@@ -15,6 +15,10 @@ module ApplicationHelper
     tag.i nil, data: { feather: icon }
   end
 
+  def admin_sidebar_nav_item(icon, label, path)
+    tag.li link_to("#{feather_icon(icon)} #{label}".html_safe, path)
+  end
+
   def admin_edit_button(obj)
     path = edit_polymorphic_path [ :admin, obj ].flatten
     link_to(feather_icon("edit-2"), path, aria: { label: "Edit" }, title: "Edit")

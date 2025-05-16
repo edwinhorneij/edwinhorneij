@@ -1,6 +1,6 @@
 <%= tag.nav id: "sidebar", class: "column-20" do %>
   <%= tag.ul do %>
-    <%= tag.li link_to("Artwork", admin_artworks_path) %>
-    <%= tag.li link_to("Users", admin_users_path) %>
+    <%= admin_sidebar_nav_item("image", "Artwork", admin_artworks_path) %>
+    <%= admin_sidebar_nav_item("users", "Users", admin_users_path) %>
   <% end %>
 <% end %>
