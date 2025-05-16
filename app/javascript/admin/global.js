@@ -1,5 +1,5 @@
 import feather from "feather-icons";
-import { fadeAndRemoveElement } from "./fade_and_remove_element";
+import { fadeAndRemoveElement } from "../shared/fade_and_remove_element";
 import { confirmDelete } from "./confirm_delete";
 
 window.addEventListener("turbo:load", (event) => {
